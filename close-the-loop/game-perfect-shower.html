@@ -539,14 +539,26 @@ APPS['game-traffic'] = {
 };
 
 CL.initTheme(); APPS['game-shower'].mount(document.getElementById('root'), false);</script>
-<script>/* link back to the main website */
+<script>/* back button + link to the main website */
 (function () {
-  var a = document.createElement('a');
-  a.href = '../index.html'; a.textContent = '← Bhabani Shankar Dey';
-  a.style.cssText = 'display:inline-block;margin-bottom:3px;font:600 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--muted);text-decoration:none';
+  function goBack(e) {
+    e.preventDefault();
+    var fromHere = document.referrer && document.referrer.indexOf(location.host) !== -1;
+    if (fromHere && history.length > 1) history.back(); else location.href = 'index.html';
+  }
+  var wrap = document.createElement('div');
+  wrap.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:6px;font:600 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.02em';
+  var back = document.createElement('a');
+  back.href = 'index.html'; back.textContent = '← Back'; back.setAttribute('aria-label', 'Go back to the previous page');
+  back.style.cssText = 'color:var(--text);text-decoration:none;padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--panel)';
+  back.addEventListener('click', goBack);
+  var home = document.createElement('a');
+  home.href = '../index.html'; home.textContent = 'Bhabani Shankar Dey';
+  home.style.cssText = 'color:var(--muted);text-decoration:none';
+  wrap.appendChild(back); wrap.appendChild(home);
   var h1 = document.querySelector('.cl-top h1');
-  if (h1) { h1.parentNode.insertBefore(a, h1); a.insertAdjacentHTML('afterend', '<br>'); }
-  else { a.style.cssText += ';position:fixed;left:12px;bottom:12px;z-index:50;padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:var(--panel)'; document.body.appendChild(a); }
+  if (h1) { h1.parentNode.insertBefore(wrap, h1); }
+  else { wrap.style.cssText += ';position:fixed;left:12px;bottom:12px;z-index:50'; document.body.appendChild(wrap); }
 })();
 </script>
 </body></html>

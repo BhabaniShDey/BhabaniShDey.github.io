@@ -81,6 +81,9 @@ footer p{max-width:1160px;margin:0 auto;padding:20px 24px;font-size:13px;color:v
 .label.nt,.stat .label{text-transform:none;letter-spacing:.03em}
 .pipe .small{font-size:13px;color:var(--ink2)}
 @media (max-width:640px){h1{font-size:34px}.panel{max-width:none}.stop h2{font-size:26px}}
+.backbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}
+.backbtn:hover{border-color:var(--accent);color:var(--accent)}
+.backbtn + .kicker{display:block}
 </style>
 <link rel="stylesheet" href="assets/site-polish.css">
 </head>
@@ -101,6 +104,7 @@ footer p{max-width:1160px;margin:0 auto;padding:20px 24px;font-size:13px;color:v
 </header>
 
 <main>
+<a class="backbtn" href="index.html" aria-label="Go back to the previous page">← Back</a>
 <span class="kicker">Interactive · plug and play</span>
 <h1>A visual tour through incremental stability</h1>
 <p class="lede">Classical stability asks whether trajectories reach one particular equilibrium. Incremental stability asks how trajectories behave relative to each other: a system ẋ = f(x, t) is incrementally stable if any two of its solutions approach each other, whatever their initial conditions,</p>
@@ -1404,6 +1408,12 @@ footer p{max-width:1160px;margin:0 auto;padding:20px 24px;font-size:13px;color:v
 
   buildParams(); run(true); requestAnimationFrame(loop);
 })();
+</script>
+<script>/* back button: previous page on this site, else the homepage */
+document.querySelector('.backbtn').addEventListener('click', function (e) {
+  var fromHere = document.referrer && document.referrer.indexOf(location.host) !== -1;
+  if (fromHere && history.length > 1) { e.preventDefault(); history.back(); }
+});
 </script>
 </body>
 </html>
