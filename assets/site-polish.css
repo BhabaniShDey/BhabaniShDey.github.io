@@ -22,3 +22,16 @@ header nav div a:not([href$=".pdf"]):hover,header nav div a[aria-current="page"]
 header nav div a[href$=".pdf"]{background:linear-gradient(135deg,#10243b 0%,#176b87 100%)!important;box-shadow:0 6px 16px rgba(23,107,135,.25)}
 header nav div a[href$=".pdf"]:hover{background:linear-gradient(135deg,#176b87 0%,#2c8a78 100%)!important}
 @media(prefers-reduced-motion:reduce){header nav div a{transition:none!important}}
+/* Highlighted profile links in the introduction */
+#top a.plink{--c:#176b87;--t:#e6f2f5;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 7px;border:1.5px solid color-mix(in srgb,var(--c) 38%,#fff)!important;border-radius:999px!important;background:linear-gradient(180deg,#fff,var(--t))!important;color:var(--navy)!important;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(16,36,59,.08)}
+#top a.plink .ic{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 3px 8px color-mix(in srgb,var(--c) 40%,transparent)}
+#top a.plink .ic svg{width:17px;height:17px}
+#top a.plink:hover{background:var(--c)!important;border-color:var(--c)!important;color:#fff!important;transform:translateY(-2px);box-shadow:0 10px 22px color-mix(in srgb,var(--c) 35%,transparent)}
+#top a.plink:hover .ic{background:#fff;color:var(--c)}
+#top a.plink:focus-visible{outline:3px solid var(--c)!important;outline-offset:3px}
+#top a.plink-scholar{--c:#1f63b8;--t:#e8f0fb}
+#top a.plink-linkedin{--c:#176b87;--t:#e6f2f5}
+#top a.plink-rgate{--c:#2c8a78;--t:#e7f4f0}
+#top a.plink-github{--c:#10243b;--t:#eaeef3}
+#top a.plink-email{--c:#c2410c;--t:#fdf0e8}
+@media(max-width:760px){#top a.plink{min-height:44px;font-size:14px;padding-right:15px}}
