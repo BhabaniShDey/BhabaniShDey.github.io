@@ -12,3 +12,13 @@ article{border-color:var(--line)!important;border-radius:16px!important;backgrou
 button{cursor:pointer}img{max-width:100%}:focus-visible{outline:3px solid #4a9b9b!important;outline-offset:3px}
 @media(max-width:760px){header{position:relative}header nav{padding:12px 18px!important}header nav div{gap:3px 13px!important}#top{padding:52px 20px 46px!important;gap:42px!important}#top h1{font-size:43px!important}.portrait{max-width:250px!important}section[id]:not(#top){padding:58px 20px 18px!important}section[aria-label="At a glance"]>div{padding:24px 20px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+/* Colourful header: soft tint, gradient stripe, brand dot, sliding underline */
+header{background:linear-gradient(90deg,rgba(209,233,241,.95) 0%,rgba(219,240,232,.95) 50%,rgba(214,227,248,.95) 100%)!important;border-bottom:0!important}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#10243b 0%,#176b87 30%,#2c8a78 60%,#0b5cad 100%)}
+header nav>a:first-child{display:inline-flex!important;align-items:center;gap:10px;color:var(--navy)!important}
+header nav>a:first-child::before{content:"";width:11px;height:11px;border-radius:50%;flex:none;background:conic-gradient(from 210deg,#176b87,#2c8a78,#0b5cad,#176b87);box-shadow:0 0 0 3px rgba(23,107,135,.14)}
+header nav div a:not([href$=".pdf"]){color:#2b3f57!important;background-image:linear-gradient(90deg,#176b87,#2c8a78);background-size:0 2px;background-position:0 calc(100% - 6px);background-repeat:no-repeat;transition:background-size .22s ease,color .18s ease}
+header nav div a:not([href$=".pdf"]):hover,header nav div a[aria-current="page"]:hover{color:#176b87!important;background-size:100% 2px}
+header nav div a[href$=".pdf"]{background:linear-gradient(135deg,#10243b 0%,#176b87 100%)!important;box-shadow:0 6px 16px rgba(23,107,135,.25)}
+header nav div a[href$=".pdf"]:hover{background:linear-gradient(135deg,#176b87 0%,#2c8a78 100%)!important}
+@media(prefers-reduced-motion:reduce){header nav div a{transition:none!important}}
